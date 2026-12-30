@@ -1,0 +1,48 @@
+name: Build Alpine Chromium ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build bootable ISO
+        run: |
+          mkdir -p dist
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            alpine:latest /bin/sh -euc '
+              apk add --no-cache alpine-sdk apk-tools alpine-conf busybox fakeroot \
+                syslinux xorriso squashfs-tools mtools grub git
+              abuild-keygen -a -i -n
+              branch="$(cut -d. -f1,2 /etc/alpine-release)-stable"
+              git clone --depth 1 --branch "$branch" \
+                https://github.com/alpinelinux/aports.git /tmp/aports
+              cp /work/scripts/mkimg.kyloos.sh /tmp/aports/scripts/
+              cp /work/scripts/genapkovl-kyloos.sh /tmp/aports/scripts/
+              cp /work/index.html /tmp/aports/index.html
+              cd /tmp/aports
+              ./scripts/mkimage.sh \
+                --arch x86_64 \
+                --profile kyloos \
+                --outdir /work/dist \
+                --workdir /work/.alpine-image-work
+            '
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kyloos-alpine-chromium-iso
+          path: dist/*.iso
+          if-no-files-found: error
+          retention-days: 30
