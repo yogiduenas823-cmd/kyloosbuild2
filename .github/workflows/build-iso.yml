@@ -33,7 +33,7 @@ jobs:
               cp /work/scripts/mkimg.kyloos.sh /tmp/aports/scripts/
               cp /work/scripts/genapkovl-kyloos.sh /tmp/aports/scripts/
               cp /work/index.html /tmp/aports/index.html
-              sed -i 's/add --initdb --no-chown/add --initdb/' /tmp/aports/scripts/mkimage.sh
+              sed -i "s|add --initdb --no-chown|add --initdb|" /tmp/aports/scripts/mkimage.sh
               cd /tmp/aports
               ./scripts/mkimage.sh \
                 --arch x86_64 \
