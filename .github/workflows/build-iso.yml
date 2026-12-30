@@ -37,6 +37,8 @@ jobs:
               ./scripts/mkimage.sh \
                 --arch x86_64 \
                 --profile kyloos \
+                --repository "https://dl-cdn.alpinelinux.org/alpine/$branch/main" \
+                --repository "https://dl-cdn.alpinelinux.org/alpine/$branch/community" \
                 --outdir /work/dist \
                 --workdir /work/.alpine-image-work
             '
