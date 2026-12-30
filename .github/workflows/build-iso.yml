@@ -25,7 +25,8 @@ jobs:
             alpine:latest /bin/sh -euc '
               apk add --no-cache alpine-sdk apk-tools alpine-conf busybox fakeroot \
                 syslinux xorriso squashfs-tools mtools grub git
-              abuild-keygen -a -i -n
+              abuild-keygen -a -n
+              cp /root/.config/abuild/*.rsa.pub /etc/apk/keys/
               branch="$(cut -d. -f1,2 /etc/alpine-release)-stable"
               git clone --depth 1 --branch "$branch" \
                 https://github.com/alpinelinux/aports.git /tmp/aports
