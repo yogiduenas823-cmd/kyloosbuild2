@@ -50,7 +50,6 @@ xorg-server
 xinit
 xauth
 dbus-x11
-xset
 kbd
 util-linux
 ttf-dejavu
@@ -72,20 +71,14 @@ for group in video input; do
 done
 
 install -d -o kyloos -g kyloos /home/kyloos/.config/openbox
-install -m 0644 /etc/kyloos/xinitrc /home/kyloos/.xinitrc
 install -m 0644 /etc/kyloos/openbox-autostart /home/kyloos/.config/openbox/autostart
 chown -R kyloos:kyloos /home/kyloos
 
-openvt -c 7 -f -s -- su -l kyloos -c 'startx /usr/local/bin/kyloos-session -- :0 vt7' &
+openvt -c 7 -f -s -- su -l kyloos -c 'startx /usr/local/bin/kyloos-session -- vt7' &
 EOF
 makefile root:root 0755 "$tmp/usr/local/bin/kyloos-session" <<'EOF'
 #!/bin/sh
 exec dbus-launch --exit-with-session openbox-session
-EOF
-makefile root:root 0644 "$tmp/etc/kyloos/xinitrc" <<'EOF'
-xset s off
-xset -dpms
-exec /usr/local/bin/kyloos-session
 EOF
 makefile root:root 0644 "$tmp/etc/kyloos/openbox-autostart" <<'EOF'
 /usr/local/bin/kyloos-browser &
