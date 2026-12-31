@@ -32,7 +32,8 @@ rc_add() {
 
 mkdir -p "$tmp/etc/apk" "$tmp/etc/network" "$tmp/etc/local.d" \
 	"$tmp/etc/kyloos" "$tmp/etc/X11" "$tmp/usr/local/bin" \
-	"$tmp/usr/local/share/kyloos"
+	"$tmp/usr/local/share/kyloos/vendor" \
+	"$tmp/usr/local/share/licenses/kyloos"
 makefile root:root 0644 "$tmp/etc/hostname" <<EOF
 $HOSTNAME
 EOF
@@ -61,6 +62,24 @@ makefile root:root 0644 "$tmp/etc/X11/Xwrapper.config" <<'EOF'
 allowed_users=console
 needs_root_rights=yes
 EOF
+
+for dependency in three.min.js fengari-web.js; do
+	if [ ! -s "$scriptdir/vendor/$dependency" ]; then
+		echo "missing bundled browser dependency: $scriptdir/vendor/$dependency" >&2
+		exit 1
+	fi
+	install -m 0644 "$scriptdir/vendor/$dependency" \
+		"$tmp/usr/local/share/kyloos/vendor/$dependency"
+done
+
+for license in three.LICENSE fengari.LICENSE; do
+	if [ ! -s "$scriptdir/vendor/$license" ]; then
+		echo "missing browser dependency license: $scriptdir/vendor/$license" >&2
+		exit 1
+	fi
+	install -m 0644 "$scriptdir/vendor/$license" \
+		"$tmp/usr/local/share/licenses/kyloos/$license"
+done
 
 makefile root:root 0755 "$tmp/etc/local.d/kyloos.start" <<'EOF'
 #!/bin/sh
@@ -107,7 +126,20 @@ exec "$browser" \
 	--user-data-dir=/home/kyloos/.config/chromium \
 	file:///usr/local/share/kyloos/index.html
 EOF
-install -m 0644 "$html" "$tmp/usr/local/share/kyloos/index.html"
+awk '
+	!added && index($0, "</head>") {
+		print "<script src=\"file:///usr/local/share/kyloos/vendor/three.min.js\"></script>"
+		print "<script src=\"file:///usr/local/share/kyloos/vendor/fengari-web.js\"></script>"
+		added = 1
+	}
+	{ print }
+	END {
+		if (!added) {
+			print "could not locate </head> in Kyloos HTML" > "/dev/stderr"
+			exit 1
+		}
+	}
+' "$html" > "$tmp/usr/local/share/kyloos/index.html"
 
 rc_add devfs sysinit
 rc_add dmesg sysinit
