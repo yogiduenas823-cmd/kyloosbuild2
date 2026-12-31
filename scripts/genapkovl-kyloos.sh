@@ -31,7 +31,8 @@ rc_add() {
 }
 
 mkdir -p "$tmp/etc/apk" "$tmp/etc/network" "$tmp/etc/local.d" \
-	"$tmp/etc/kyloos" "$tmp/usr/local/bin" "$tmp/usr/local/share/kyloos"
+	"$tmp/etc/kyloos" "$tmp/etc/X11" "$tmp/usr/local/bin" \
+	"$tmp/usr/local/share/kyloos"
 makefile root:root 0644 "$tmp/etc/hostname" <<EOF
 $HOSTNAME
 EOF
@@ -55,6 +56,10 @@ util-linux
 ttf-dejavu
 mesa-dri-gallium
 xf86-input-libinput
+EOF
+makefile root:root 0644 "$tmp/etc/X11/Xwrapper.config" <<'EOF'
+allowed_users=console
+needs_root_rights=yes
 EOF
 
 makefile root:root 0755 "$tmp/etc/local.d/kyloos.start" <<'EOF'
