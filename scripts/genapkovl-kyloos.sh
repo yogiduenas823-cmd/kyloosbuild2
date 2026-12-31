@@ -98,9 +98,12 @@ exec "$browser" \
 	--start-fullscreen \
 	--no-first-run \
 	--no-default-browser-check \
+	--enable-webgl \
+	--ignore-gpu-blocklist \
 	--use-gl=angle \
 	--use-angle=swiftshader \
 	--enable-unsafe-swiftshader \
+	--disable-features=Vulkan \
 	--user-data-dir=/home/kyloos/.config/chromium \
 	file:///usr/local/share/kyloos/index.html
 EOF
