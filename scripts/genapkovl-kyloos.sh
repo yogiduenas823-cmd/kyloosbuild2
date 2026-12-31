@@ -98,6 +98,9 @@ exec "$browser" \
 	--start-fullscreen \
 	--no-first-run \
 	--no-default-browser-check \
+	--use-gl=angle \
+	--use-angle=swiftshader \
+	--enable-unsafe-swiftshader \
 	--user-data-dir=/home/kyloos/.config/chromium \
 	file:///usr/local/share/kyloos/index.html
 EOF
