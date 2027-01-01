@@ -8,7 +8,7 @@ profile_kyloos() {
 	hostname="kyloos"
 	apkovl="scripts/genapkovl-kyloos.sh"
 	apks="$apks
-		chromium openbox xorg-server xinit xauth dbus-x11 kbd util-linux
+		chromium chromium-swiftshader openbox xorg-server xinit xauth dbus-x11 kbd util-linux
 		ttf-dejavu mesa-dri-gallium xf86-input-libinput"
 }
 

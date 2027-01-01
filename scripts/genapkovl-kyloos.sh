@@ -47,6 +47,7 @@ EOF
 makefile root:root 0644 "$tmp/etc/apk/world" <<'EOF'
 alpine-base
 chromium
+chromium-swiftshader
 openbox
 xorg-server
 xinit
@@ -122,7 +123,6 @@ exec "$browser" \
 	--use-gl=angle \
 	--use-angle=swiftshader \
 	--enable-unsafe-swiftshader \
-	--disable-features=Vulkan \
 	--user-data-dir=/home/kyloos/.config/chromium \
 	file:///usr/local/share/kyloos/index.html
 EOF
