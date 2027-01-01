@@ -9,7 +9,7 @@ profile_kyloos() {
 	apkovl="scripts/genapkovl-kyloos.sh"
 	apks="$apks
 		chromium chromium-swiftshader openbox xorg-server xinit xauth dbus-x11 kbd util-linux
-		ttf-dejavu mesa-dri-gallium xf86-input-libinput"
+		ttf-dejavu mesa-dri-gallium xf86-input-libinput xf86-input-evdev"
 }
 
 syslinux_gen_config() {

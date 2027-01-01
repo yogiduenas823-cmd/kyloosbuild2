@@ -58,6 +58,7 @@ util-linux
 ttf-dejavu
 mesa-dri-gallium
 xf86-input-libinput
+xf86-input-evdev
 EOF
 makefile root:root 0644 "$tmp/etc/X11/Xwrapper.config" <<'EOF'
 allowed_users=console
