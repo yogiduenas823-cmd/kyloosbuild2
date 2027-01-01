@@ -31,7 +31,7 @@ rc_add() {
 }
 
 mkdir -p "$tmp/etc/apk" "$tmp/etc/network" "$tmp/etc/local.d" \
-	"$tmp/etc/kyloos" "$tmp/etc/X11" "$tmp/usr/local/bin" \
+	"$tmp/etc/kyloos" "$tmp/etc/X11/xorg.conf.d" "$tmp/usr/local/bin" \
 	"$tmp/usr/local/share/kyloos/vendor" \
 	"$tmp/usr/local/share/licenses/kyloos"
 makefile root:root 0644 "$tmp/etc/hostname" <<EOF
@@ -63,6 +63,21 @@ EOF
 makefile root:root 0644 "$tmp/etc/X11/Xwrapper.config" <<'EOF'
 allowed_users=console
 needs_root_rights=yes
+EOF
+makefile root:root 0644 "$tmp/etc/X11/xorg.conf.d/99-kyloos-input.conf" <<'EOF'
+Section "InputClass"
+	Identifier "Kyloos keyboard"
+	MatchIsKeyboard "on"
+	MatchDevicePath "/dev/input/event*"
+	Driver "evdev"
+EndSection
+
+Section "InputClass"
+	Identifier "Kyloos pointer"
+	MatchIsPointer "on"
+	MatchDevicePath "/dev/input/event*"
+	Driver "evdev"
+EndSection
 EOF
 
 for dependency in three.min.js fengari-web.js; do

@@ -13,5 +13,5 @@ controls. The image includes Chromium's SwiftShader software-rendering package
 for WebGL when no GPU is available; software rendering may be slower than
 hardware acceleration. The build also bundles pinned Three.js and Fengari
 libraries locally so the page's 3D and Lua extensions do not depend on a
-network connection. Xorg includes both libinput and evdev drivers for broader
-USB keyboard and mouse compatibility.
+network connection. Xorg explicitly selects the evdev driver for keyboard and
+pointer devices, with libinput retained for other input devices.
