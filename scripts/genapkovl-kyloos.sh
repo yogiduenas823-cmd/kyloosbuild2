@@ -33,6 +33,7 @@ rc_add() {
 mkdir -p "$tmp/etc/apk" "$tmp/etc/network" "$tmp/etc/local.d" \
 	"$tmp/etc/kyloos" "$tmp/etc/X11/xorg.conf.d" "$tmp/usr/local/bin" \
 	"$tmp/usr/local/share/kyloos/vendor" \
+	"$tmp/usr/local/share/kyloos/vendor/ace" \
 	"$tmp/usr/local/share/licenses/kyloos"
 makefile root:root 0644 "$tmp/etc/hostname" <<EOF
 $HOSTNAME
@@ -40,9 +41,6 @@ EOF
 makefile root:root 0644 "$tmp/etc/network/interfaces" <<'EOF'
 auto lo
 iface lo inet loopback
-
-auto eth0
-iface eth0 inet dhcp
 EOF
 makefile root:root 0644 "$tmp/etc/apk/world" <<'EOF'
 alpine-base
@@ -89,6 +87,23 @@ for dependency in three.min.js fengari-web.js; do
 		"$tmp/usr/local/share/kyloos/vendor/$dependency"
 done
 
+for dependency in ace.js ext-language_tools.js mode-javascript.js \
+	theme-monokai.js worker-javascript.js; do
+	if [ ! -s "$scriptdir/vendor/ace/$dependency" ]; then
+		echo "missing bundled Ace dependency: $scriptdir/vendor/ace/$dependency" >&2
+		exit 1
+	fi
+	install -m 0644 "$scriptdir/vendor/ace/$dependency" \
+		"$tmp/usr/local/share/kyloos/vendor/ace/$dependency"
+done
+
+if [ ! -s "$scriptdir/vendor/ace/LICENSE" ]; then
+	echo "missing Ace license: $scriptdir/vendor/ace/LICENSE" >&2
+	exit 1
+fi
+install -m 0644 "$scriptdir/vendor/ace/LICENSE" \
+	"$tmp/usr/local/share/licenses/kyloos/ace.LICENSE"
+
 for license in three.LICENSE fengari.LICENSE; do
 	if [ ! -s "$scriptdir/vendor/$license" ]; then
 		echo "missing browser dependency license: $scriptdir/vendor/$license" >&2
@@ -134,6 +149,8 @@ exec "$browser" \
 	--start-fullscreen \
 	--no-first-run \
 	--no-default-browser-check \
+	--disable-background-networking \
+	--host-resolver-rules='MAP * ~NOTFOUND' \
 	--enable-webgl \
 	--ignore-gpu-blocklist \
 	--use-gl=angle \

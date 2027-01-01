@@ -45,7 +45,18 @@ jobs:
               curl -fL --retry 3 \
                 https://raw.githubusercontent.com/fengari-lua/fengari-web/v0.1.4/LICENSE \
                 -o /tmp/aports/scripts/vendor/fengari.LICENSE
-              cp /work/index.html /tmp/aports/index.html
+              mkdir -p /tmp/aports/scripts/vendor/ace
+              for dependency in ace.js ext-language_tools.js mode-javascript.js \
+                theme-monokai.js worker-javascript.js; do
+                curl -fL --retry 3 \
+                  "https://raw.githubusercontent.com/ajaxorg/ace-builds/v1.32.3/src-min-noconflict/$dependency" \
+                  -o "/tmp/aports/scripts/vendor/ace/$dependency"
+              done
+              curl -fL --retry 3 \
+                https://raw.githubusercontent.com/ajaxorg/ace-builds/v1.32.3/LICENSE \
+                -o /tmp/aports/scripts/vendor/ace/LICENSE
+              /work/scripts/prepare-offline-html.sh \
+                /work/index.html /tmp/aports/index.html
               sed -i "s|add --initdb --no-chown|add --initdb|" /tmp/aports/scripts/mkimage.sh
               cd /tmp/aports
               ./scripts/mkimage.sh \

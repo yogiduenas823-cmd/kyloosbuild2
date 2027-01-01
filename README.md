@@ -11,7 +11,11 @@ local disk in Chromium fullscreen mode. It does not use Chromium kiosk mode;
 press **F11** to leave fullscreen and access the normal browser window
 controls. The image includes Chromium's SwiftShader software-rendering package
 for WebGL when no GPU is available; software rendering may be slower than
-hardware acceleration. The build also bundles pinned Three.js and Fengari
-libraries locally so the page's 3D and Lua extensions do not depend on a
-network connection. Xorg explicitly selects the evdev driver for keyboard and
-pointer devices, with libinput retained for other input devices.
+hardware acceleration. The build converts the page to use local copies of
+Three.js, Fengari, and Ace, and replaces its startup CloudLink server-list
+lookup with an empty local list. The running ISO does not bring up Ethernet
+and Chromium is configured not to resolve external hosts. Extensions requiring
+online services will therefore be unavailable offline. The build workflow
+itself needs an internet connection to fetch Alpine packages and dependencies.
+Xorg explicitly selects the evdev driver for keyboard and pointer devices,
+with libinput retained for other input devices.
